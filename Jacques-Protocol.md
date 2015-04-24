@@ -17,10 +17,10 @@ The length of payload is calculated by ***byte1<<24+byte2<<16+byte3<<8+byte4***.
 The payload is a byte stream, which can contain any byte.
 
 ###Check
-In practise, plen is the real payload length, hlen is the length that header identifies.
+In practise, assume **plen** is the real payload length, **hlen** is the length that header identifies.
 
-*    If plen == hlen, then this is a good package.
+*    **plen == hlen**, this is a good package. Enjoy yourself.
 
-*    If plen > hlen, then the first hlen bytes of payload should be used as payload of this package. And the rest is treated as data of next package.
+*    **plen > hlen**, the first hlen bytes of payload should be used as payload of this package. And the rest is treated as data of next package.
 
-*    if plen < hlen, then this package is bad, and there must be something wrong. As the payload of package may be recevied by multiple [read](https://en.wikipedia.org/wiki/Read_%28system_call%29). So before plen < hlen is declared, you must have waited enough time or EOF is received.
+*    **plen < hlen**, this package is broken, and there must be something wrong. As the payload of package may be recevied by multiple [read](https://en.wikipedia.org/wiki/Read_%28system_call%29). So before plen < hlen is declared, you must have waited enough time or EOF is received.
