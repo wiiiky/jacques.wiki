@@ -8,7 +8,7 @@ A JP package is divided into two segments. The first one is header, and the seco
 
     JP Package: [header | payload ]
 
-The header is fixed 4 bytes long, which identifies the length of paylod.
+The header is fixed 4 bytes long, which identifies the length of payload.
 
     Header Segment: [byte1 | byte2 | byte3 | byte4]
 
