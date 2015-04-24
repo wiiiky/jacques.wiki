@@ -19,8 +19,11 @@ The payload is a byte stream, which can contain any byte.
 ###Check
 In practise, assume **plen** is the real payload length, **hlen** is the length that header identifies.
 
-*    **plen == hlen**, this is a good package. Enjoy yourself.
+*    **plen == hlen**
+     >   This is a good package. Enjoy yourself.
 
-*    **plen > hlen**, the first hlen bytes of payload should be used as payload of this package. And the rest is treated as data of next package.
+*    **plen > hlen**
+    >    The first hlen bytes of payload should be used as payload of this package. And the rest is treated as data of next package.
 
-*    **plen < hlen**, this package is broken, and there must be something wrong. As the payload of package may be recevied by multiple [read](https://en.wikipedia.org/wiki/Read_%28system_call%29). So before plen < hlen is declared, you must have waited enough time or EOF is received.
+*    **plen < hlen**
+    >    This package is broken, and there must be something wrong. As the payload of package may be recevied by multiple [read](https://en.wikipedia.org/wiki/Read_%28system_call%29). So before plen < hlen is declared, you must have waited enough time or EOF is received.
